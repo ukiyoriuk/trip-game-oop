@@ -1,12 +1,46 @@
-# Trip — OOP Game (Java, Gradle, JavaFX)
+# Trip — OOP Puzzle Game (Java, Gradle, JavaFX)
 
-Final project **“Trip”** for the course *Object-Oriented Design & Programming*.  
-Java + Gradle + JavaFX. It includes the **final implementation (PR2)** and unit tests; PR1’s design is documented in the PDFs.
+**Trip** is a 2D puzzle game inspired by *Road Trip FRVR*, where players must connect road tiles creatively to allow a car to travel from the start point to the finish.  
+The project demonstrates object-oriented design, MVC architecture, and graphical interface development with **JavaFX**.
+
+## Game Overview
+The game is structured around square boards of increasing size and difficulty.  
+Each level is defined in a configuration file specifying board size, difficulty, and layout. Tiles include:
+
+- **Static tiles**: mountains, rivers, start, and finish cells (cannot be moved).
+- **Movable tiles**: roads and grass (can be swapped with others).
+- **Rotatable tiles**: special road fragments that rotate 90° clockwise when selected.
+
+Gameplay rules:
+- Each board must contain one **start** (bottom row) and one **finish** (top row).
+- The level is completed when a continuous, valid road connects start to finish.
+- Illegal configurations (e.g., no start, no finish, or no roads) trigger custom exceptions.
+
+Players can interact through:
+- **Console mode**: play via text-based input (row + column coordinates).
+- **GUI mode**: play with a graphical interface using JavaFX.
 
 ## Features
-- Object-oriented design (domain model, services, GUI)
-- JavaFX GUI (play the game) and unit tests (validate behavior)
-- Gradle build, Checkstyle, Javadoc
+- **Levels**
+  - Configurable via external files (rows, columns, difficulty, and board layout).
+  - Supports difficulties: STARTER, JUNIOR, EXPERT, MASTER, WIZARD.
+- **Tiles**
+  - Unicode and image representations.
+  - Movable, rotatable, and static behaviors.
+- **Mechanics**
+  - Swap movable tiles, rotate rotatable ones.
+  - Count and track moves.
+  - Detect victory (path between start and finish).
+- **Architecture**
+  - MVC pattern (Model–View–Controller).
+  - Object-oriented design with interfaces (`Movable`, `Rotatable`) and enums (`Direction`, `CellType`, `LevelDifficulty`).
+- **Interface**
+  - JavaFX GUI.
+  - Command-line version.
+- **Testing & Quality**
+  - JUnit tests.
+  - Checkstyle for Java code standards.
+  - Javadoc documentation.
 
 ## Project Structure
 config/checkstyle/        — Checkstyle rules  
